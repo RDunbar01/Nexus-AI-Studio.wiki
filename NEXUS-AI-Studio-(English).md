@@ -1,3 +1,34 @@
+## Current release: Candidate25 · 22 October 2026
+
+Candidate25 is published in [releases/Candidate25](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25), at commit [4e4639cf](https://github.com/RDunbar01/Nexus-AI-Studio/commit/4e4639cf4f2ebf00e5198a57f4e2a0682107074f). It is a single-user hardening candidate, not enterprise-approved. Candidate24 remains unchanged for review and rollback.
+
+Languages: [English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
+
+### Install and run locally
+
+Download the complete release, retaining its directory structure. Keep `Nexus_AI_Data_001.nxd` and `Nexus_AI_Data_002.nxd`, each at most 10,000,000 bytes, with the manifest, installer, GUI, artwork and dependency helper. Use **CPython 3.10+**; recorded Linux checks used **3.12.14**, not every later version. Run `Install_Nexus_AI.py`, or `python Install_Nexus_AI.py --cli`; review the displayed plan before confirming. `--no-launch` installs without opening the app. [Installation instructions](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt).
+
+The app requires the **full download and local loopback service**. Its HTML is not a standalone browser trial; the project Pages site is not a live Candidate25 app. Python does not run inside the HTML. The independent **WebGPU and Nexus.cpp engines do not use a PyTorch backend**. WebGPU needs a compatible browser; Nexus.cpp needs a compatible built executable and, for Radeon acceleration, a supported compiler/HIP/driver setup. The optional desktop window requires `pywebview>=5,<7`.
+
+### Changes and limits
+
+Native protocol 3 adds session-scoped prefix caching, cooperative Stop, New Chat reset and min-p/repetition controls. Capability-aware settings, bounded diagnostics/metrics, rotating logs, durable registry recovery and outdated-runtime detection are included. **Rebuild existing native executables** to gain the new conversation features. Native batch remains one token per step; native Flash Attention and reduced-precision KV are not implemented. Browser and native capabilities differ.
+
+### Choose a compatible model
+
+[Mistral 7B Instruct v0.3](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3) is a useful first model to consider only when the selected engine supports its exact architecture, tokenizer and quantization. The official download is **Safetensors, not ready-to-load GGUF**. For the GGUF loader, choose a trustworthy compatible GGUF conversion, check provenance/license and validate loading and chat readiness. Do not download every Safetensors shard expecting GGUF compatibility. Model admission, resident weights, server health and chat readiness are separate states; hardware profiles or GPU detection prove neither inference nor performance.
+
+### Evidence and licensing
+
+Focused Linux checks passed 65 Python test executions and seven browser scripts; package checks verified all 408 payload hashes. These are separate from the producer's broader logs. **Windows, HIP, physical Radeon/WebGPU and full-model quality/performance remain unqualified.** See the [current README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md) and [readiness boundaries](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/ENTERPRISE_READINESS.md).
+
+Nexus-owned software is **personal, non-commercial use only**, not Apache-2.0. Any other use, including commercial use, modification or redistribution, requires express written consent. Third-party licenses/notices, previously granted rights and rights that cannot lawfully be restricted remain unchanged. [License scope](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/NEXUS_LICENSE_SCOPE.md).
+
+## Historical documentation · original 9–10 October text
+
+The original text below is preserved as project history, not current installation, runtime or licensing guidance. For Candidate25, use the current section above and its linked release documentation.
+
+
 # NEXUS AI Studio
 ### Local AI, shaped through hundreds of build–measure–learn iterations
 
