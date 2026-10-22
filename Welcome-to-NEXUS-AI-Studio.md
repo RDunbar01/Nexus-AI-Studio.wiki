@@ -1,3 +1,34 @@
+## Candidate25 · 2026-10-22
+
+[Published package / Paquet publié / 公開パッケージ / 공개 패키지](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25) · [4e4639cf](https://github.com/RDunbar01/Nexus-AI-Studio/commit/4e4639cf4f2ebf00e5198a57f4e2a0682107074f)
+
+### English
+
+Candidate25 is published as a single-user hardening candidate, not an enterprise-approved release. Download the complete package, including both matching `.nxd` parts, and use CPython 3.10+ with the local loopback service. The HTML/Pages site is not a standalone Candidate25 browser trial. Nexus uses independent WebGPU/Nexus.cpp engines, not PyTorch; existing native executables need rebuilding for protocol 3 conversation features. Windows, HIP, physical GPU and full-model qualification remain outstanding. Nexus-owned software is for personal, non-commercial use only; other use, modification or redistribution requires express written consent. Third-party licenses and previously granted or legally protected rights remain unchanged. [Current English installation, model, validation and license guidance](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)).
+
+### Français
+
+Candidate25 est publiée comme version candidate renforçant la fiabilité en usage individuel, sans approbation pour l'entreprise. Téléchargez le paquet complet, avec les deux parties `.nxd` correspondantes, et utilisez CPython 3.10+ avec le service local sur l'interface de bouclage. Le HTML/site Pages n'est pas une démonstration Candidate25 autonome dans le navigateur. Nexus utilise ses moteurs indépendants WebGPU/Nexus.cpp, sans PyTorch ; recompilez les exécutables natifs existants pour les fonctions de conversation du protocole 3. La qualification Windows, HIP, GPU physiques et modèles complets reste à réaliser. Le logiciel appartenant à Nexus est réservé à l'usage personnel non commercial ; tout autre usage, modification ou redistribution exige un consentement écrit exprès. Les licences des tiers et les droits déjà accordés ou protégés par la loi restent inchangés. [Guide actuel en français : installation, modèles, validation et licence](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)).
+
+### 日本語
+
+Candidate25 は単一ユーザー向けの信頼性強化候補版として公開されており、企業導入が承認された版ではありません。対応する両方の `.nxd` パーツを含む完全なパッケージをダウンロードし、CPython 3.10 以降とローカルのループバックサービスを使用してください。HTML/Pages サイトは単独で動く Candidate25 のブラウザー体験版ではありません。Nexus は PyTorch ではなく独自の WebGPU/Nexus.cpp エンジンを使用します。プロトコル 3 の会話機能には既存のネイティブ実行ファイルの再ビルドが必要です。Windows、HIP、実機 GPU、フルモデルの検証は未完了です。Nexus が権利を持つソフトウェアは個人的・非商用の利用のみが認められ、その他の利用・改変・再配布には明示的な書面による同意が必要です。第三者のライセンス、以前に付与された権利、法律で保護された権利は変更されません。[現在の日本語ガイド：インストール・モデル・検証・ライセンス](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese))。
+
+### 한국어
+
+Candidate25는 단일 사용자 환경의 안정성을 강화한 후보 버전으로 공개되었으며, 기업 배포 승인을 받은 릴리스가 아닙니다. 해당 릴리스의 `.nxd` 파트 두 개를 포함한 전체 패키지를 다운로드하고 CPython 3.10 이상과 로컬 루프백 서비스를 사용하세요. HTML/Pages 사이트는 독립형 Candidate25 브라우저 체험판이 아닙니다. Nexus는 PyTorch가 아닌 독립 WebGPU/Nexus.cpp 엔진을 사용하며, 프로토콜 3 대화 기능에는 기존 네이티브 실행 파일의 재빌드가 필요합니다. Windows, HIP, 실제 GPU 및 전체 모델 검증은 아직 완료되지 않았습니다. Nexus가 권리를 보유한 소프트웨어는 개인적·비상업적 용도로만 사용할 수 있으며, 다른 이용·수정·재배포에는 명시적인 서면 동의가 필요합니다. 제3자 라이선스와 이전에 부여되었거나 법적으로 보호되는 권리는 변경되지 않습니다. [현재 한국어 안내: 설치, 모델, 검증 및 라이선스](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean)).
+
+## Historical welcome / Accueil historique / 過去の案内 / 과거 환영 안내
+
+The original 9–10 October text below is preserved as history, not current installation, runtime or licensing guidance. Use the current language pages above for Candidate25.
+
+Le texte original des 9–10 octobre ci-dessous est conservé comme historique, et non comme instructions actuelles d'installation, d'exécution ou de licence. Pour Candidate25, utilisez les pages linguistiques actuelles ci-dessus.
+
+以下の10月9～10日の元の本文は歴史資料であり、現在のインストール・実行環境・ライセンスの案内ではありません。Candidate25 については、上記の各言語の現行ページを参照してください。
+
+아래의 10월 9~10일 원문은 역사적 기록이며, 현재 설치·실행 환경·라이선스 안내가 아닙니다. Candidate25에는 위의 각 언어별 현재 페이지를 사용하세요.
+
+
 # Welcome to NEXUS AI Studio
 ### Local AI. A custom interface. Continuous, evidence-led development.
 
