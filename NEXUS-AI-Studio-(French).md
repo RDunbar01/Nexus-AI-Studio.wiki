@@ -1,3 +1,34 @@
+## Version actuelle : Candidate25 · 22 octobre 2026
+
+Candidate25 est publiée dans [releases/Candidate25](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25), au commit [4e4639cf](https://github.com/RDunbar01/Nexus-AI-Studio/commit/4e4639cf4f2ebf00e5198a57f4e2a0682107074f). Cette version candidate renforce la fiabilité en usage individuel ; elle n'est pas approuvée pour un déploiement en entreprise. Candidate24 reste inchangée pour examen et retour arrière.
+
+Langues : [English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
+
+### Installer et exécuter localement
+
+Téléchargez la version complète en conservant l'arborescence. Gardez `Nexus_AI_Data_001.nxd` et `Nexus_AI_Data_002.nxd`, chacune de 10 000 000 octets au maximum, avec le manifeste, l'installateur, l'interface d'installation, les éléments graphiques et l'assistant de dépendances. Utilisez **CPython 3.10+** ; les contrôles Linux consignés ont utilisé **3.12.14**, pas toutes les versions ultérieures. Lancez `Install_Nexus_AI.py` ou `python Install_Nexus_AI.py --cli`, puis examinez le plan affiché avant confirmation. `--no-launch` installe sans ouvrir l'application. [Instructions d'installation](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt).
+
+L'application nécessite le **téléchargement complet et un service local sur l'interface de bouclage**. Son HTML n'est pas une démonstration autonome dans le navigateur ; le site Pages du projet n'est pas une application Candidate25 en ligne. Python ne s'exécute pas dans le HTML. Les moteurs indépendants **WebGPU et Nexus.cpp n'utilisent pas de backend PyTorch**. WebGPU nécessite un navigateur compatible ; Nexus.cpp, un exécutable compilé compatible et, pour l'accélération Radeon, une chaîne compilateur/HIP/pilote prise en charge. La fenêtre de bureau facultative nécessite `pywebview>=5,<7`.
+
+### Nouveautés et limites
+
+Le protocole natif 3 ajoute un cache de préfixes limité à la session, un arrêt coopératif, la réinitialisation « New Chat » et des réglages min-p/répétition. Il inclut des réglages adaptés aux capacités réelles, des diagnostics/métriques bornés, des journaux rotatifs, une récupération durable du registre et la détection d'un moteur natif obsolète. **Recompilez les exécutables natifs existants** pour bénéficier des nouvelles fonctions de conversation. Le traitement natif reste à un jeton par étape ; Flash Attention et le cache KV à précision réduite ne sont pas implémentés dans le moteur natif. Les capacités du navigateur et du moteur natif diffèrent.
+
+### Choisir un modèle compatible
+
+[Mistral 7B Instruct v0.3](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3) constitue un premier modèle à envisager uniquement si le moteur choisi prend en charge son architecture, son tokenizer et sa quantification exacts. Le téléchargement officiel est au format **Safetensors, pas GGUF prêt à charger**. Pour le chargeur GGUF, choisissez une conversion GGUF compatible et fiable, vérifiez sa provenance et sa licence, puis validez le chargement et l'aptitude au dialogue. Télécharger tous les fragments Safetensors ne les rend pas compatibles avec le chargeur GGUF. Admission du modèle, poids en mémoire, bon fonctionnement du serveur et aptitude au dialogue sont des états distincts ; ni un profil matériel ni la détection du GPU ne prouvent l'inférence ou les performances.
+
+### Validation et licence
+
+Les contrôles Linux ciblés ont réussi 65 exécutions de tests Python et sept scripts navigateur ; les contrôles du paquet ont vérifié les empreintes des 408 fichiers de charge utile. Ils sont distincts des journaux de validation plus larges du producteur. **Windows, HIP, les Radeon/WebGPU physiques ainsi que la qualité et les performances des modèles complets restent non qualifiés.** Consultez le [README actuel](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md) et les [limites de validation](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/ENTERPRISE_READINESS.md).
+
+Le logiciel appartenant à Nexus est réservé à un **usage personnel et non commercial**, et n'est pas proposé sous Apache-2.0. Tout autre usage, notamment commercial, toute modification ou redistribution exige un consentement écrit exprès. Les licences et mentions des tiers, les droits déjà accordés et les droits ne pouvant légalement être restreints restent inchangés. [Portée de la licence](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/NEXUS_LICENSE_SCOPE.md).
+
+## Documentation historique · texte original des 9–10 octobre
+
+Le texte original ci-dessous est conservé comme historique du projet, et non comme instructions actuelles d'installation, d'exécution ou de licence. Pour Candidate25, utilisez la section actuelle ci-dessus et la documentation de version liée.
+
+
 # NEXUS AI Studio
 ### Une IA locale, façonnée par des centaines de cycles « construire, mesurer, apprendre »
 
