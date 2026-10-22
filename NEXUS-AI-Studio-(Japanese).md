@@ -1,3 +1,34 @@
+## 現行リリース：Candidate25 · 2026年10月22日
+
+Candidate25 は [releases/Candidate25](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25) に公開されています。公開コミットは [4e4639cf](https://github.com/RDunbar01/Nexus-AI-Studio/commit/4e4639cf4f2ebf00e5198a57f4e2a0682107074f) です。単一ユーザー向けの信頼性強化候補版であり、企業導入が承認された版ではありません。Candidate24 は確認・ロールバック用に変更せず保持されています。
+
+言語：[English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
+
+### ローカルでのインストールと実行
+
+リリース全体をダウンロードし、ディレクトリ構成を維持してください。`Nexus_AI_Data_001.nxd` と `Nexus_AI_Data_002.nxd` はそれぞれ最大 10,000,000 バイトです。両方をマニフェスト、インストーラー、インストール用 GUI、画像素材、依存関係ヘルパーと一緒に保持してください。**CPython 3.10 以降**が必要です。記録された Linux 検証で使用したのは **3.12.14** であり、それ以降の全バージョンを検証したわけではありません。`Install_Nexus_AI.py`、または `python Install_Nexus_AI.py --cli` を実行し、表示された計画を確認してから承認してください。`--no-launch` はアプリを開かずにインストールします。[インストール手順](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt)。
+
+アプリには**完全なダウンロードとローカルのループバックサービス**が必要です。HTML 単体で動くブラウザー体験版ではなく、プロジェクトの Pages サイトも稼働中の Candidate25 アプリではありません。Python は HTML 内では実行されません。独自の **WebGPU と Nexus.cpp エンジンは PyTorch バックエンドを使用しません**。WebGPU には対応ブラウザーが、Nexus.cpp には互換性のあるビルド済み実行ファイルが必要です。Radeon アクセラレーションには対応するコンパイラー・HIP・ドライバー環境も必要です。任意のデスクトップウィンドウには `pywebview>=5,<7` が必要です。
+
+### 変更点と制限
+
+ネイティブプロトコル 3 は、セッション単位のプレフィックスキャッシュ、協調的な Stop、New Chat によるリセット、min-p・反復制御を追加します。実際の機能に応じた設定、範囲を限定した診断・メトリクス、ローテーションログ、耐障害性を高めたレジストリ復旧、古いネイティブランタイムの検出も含まれます。新しい会話機能を使うには、**既存のネイティブ実行ファイルを再ビルド**してください。ネイティブ処理は引き続き 1 ステップ 1 トークンです。ネイティブの Flash Attention と低精度 KV は未実装です。ブラウザーとネイティブでは利用できる機能が異なります。
+
+### 互換性のあるモデルを選ぶ
+
+[Mistral 7B Instruct v0.3](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3) は最初に検討するモデルとして有用ですが、選択したエンジンがその正確なアーキテクチャー、トークナイザー、量子化方式をサポートする場合に限ります。公式配布は **Safetensors であり、そのまま読み込める GGUF ではありません**。GGUF ローダーには信頼できる互換 GGUF 変換版を選び、出所とライセンスを確認し、読み込みとチャットの準備完了を検証してください。Safetensors の全シャードをダウンロードしても、GGUF ローダーが受け付ける形式にはなりません。モデルの受け入れ、重みのメモリー常駐、サーバーの正常動作、チャットの準備完了は別々の状態です。ハードウェアプロファイルや GPU 検出だけでは、推論の成功や性能は証明できません。
+
+### 検証とライセンス
+
+限定的な Linux 検証では Python テスト 65 回の実行とブラウザースクリプト 7 本が成功し、パッケージ検証ではペイロード全 408 ファイルのハッシュを確認しました。これは作成者によるより広範な検証ログとは別です。**Windows、HIP、実機の Radeon/WebGPU、およびフルモデルの品質・性能は未認定です。** [現行 README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md) と[検証範囲・未完了項目](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/ENTERPRISE_READINESS.md)を参照してください。
+
+Nexus が権利を持つソフトウェアは**個人的・非商用の利用のみ**が認められ、Apache-2.0 では提供されません。商用利用、改変、再配布を含むその他の利用には、明示的な書面による同意が必要です。第三者のライセンスと通知、以前に付与された権利、法律上制限できない権利は変更されません。[ライセンスの適用範囲](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/NEXUS_LICENSE_SCOPE.md)。
+
+## 歴史資料 · 10月9～10日の元の本文
+
+以下の元の本文はプロジェクトの履歴として保存したものであり、現在のインストール、実行環境、ライセンスの案内ではありません。Candidate25 については、上の現行版の説明とリンク先のリリース資料を使用してください。
+
+
 # NEXUS AI Studio
 ### 数百回の「構築・計測・学習」を通じて育てたローカル AI
 
