@@ -2,47 +2,31 @@
 
 **Version 25**
 
-対応する言語モデルを読み込み、独自の WebGPU または Nexus.cpp 推論エンジンでチャットを行うローカル AI ワークスペースです。
-
-**[完全版アプリをダウンロード](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25)** · [インストールガイド](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
-
-アプリにはローカルサービスと完全なパッケージが必要です。このバージョンには、単独で動くホスト型 HTML 試用版はありません。公開済みのダウンロードとハッシュを維持するため、配布ディレクトリ名には `Candidate25` を残します。製品名は **Nexus AI**、バージョンは **25** です。Candidate24 はロールバック用に保持されています。企業利用や実機ハードウェアの動作認定を示すリリースではありません。
-
 [English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
 
-## 主な機能
+**[ブラウザー試用版を開く](https://rdunbar01.github.io/Nexus-AI-Studio/Nexus_AI_Browser.html)** · [完全版アプリをダウンロード](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
 
-- ローカルモデルを読み込み、選択したエンジンのアーキテクチャ、トークナイザー、量子化への対応を確認。
-- 明示的なハードウェアプロファイルと機能に応じた設定でローカルチャットを実行。
-- ネイティブプロトコル 3 の Stop、New Chat、セッション用プレフィックスキャッシュ、min-p、反復制御を使用。
-- 範囲を限定した診断、ローテーションログ、レジストリ復旧の確認。
-- モデルの受け入れ、重みの常駐、サーバーの正常性、チャットの準備完了を個別に追跡。
+対応モデルを独自の WebGPU または Nexus.cpp 推論エンジンで使用する、ローカル AI チャット環境です。
 
-## 技術的な貢献
+## ブラウザー試用版
 
-Nexus AI は、ブラウザーとネイティブの独自推論経路を一つのローカル環境にまとめます。モデルの適合性確認、制御可能な会話状態、確認しやすい診断情報の統合が技術的な貢献です。
+試用版を開き、Models & settings で GPU プロファイルとメモリー容量を設定した後、ローカルの GGUF モデルを選択して読み込むとチャットを試せます。モデルは同梱していません。WebGPU エンジンがアーキテクチャ、テンソル構造、量子化、トークナイザーを検証します。動作する WebGPU アダプターと十分なメモリーが必要です。GPU プロファイルの選択は互換性の証明や空き VRAM の測定ではありません。RX 7900 XT と XTX の設定値は、公称容量の 20 GB と 24 GB です。
 
-### ローカルでのインストールと実行
+単一 HTML に画面、推論コード、トークナイザーと会話テンプレートのライブラリーをまとめ、Python、インストール、ビルドなしでオンライン評価を始められるようにしています。モデルの選択と読み込みには別途時間がかかります。モデルデータのアップロード、ローカルサーバーの使用、CPU 推論への代替処理は行いません。ネイティブ Nexus.cpp、オンラインサービス、音声、カメラ、教師機能は含みません。
 
-リリース全体をダウンロードし、ディレクトリ構成を維持してください。`Nexus_AI_Data_001.nxd` と `Nexus_AI_Data_002.nxd` はそれぞれ最大 10,000,000 バイトです。両方をマニフェスト、インストーラー、インストール用 GUI、画像素材、依存関係ヘルパーと一緒に保持してください。**CPython 3.10 以降**が必要です。記録された Linux 検証で使用したのは **3.12.14** であり、それ以降の全バージョンを検証したわけではありません。`Install_Nexus_AI.py`、または `python Install_Nexus_AI.py --cli` を実行し、表示された計画を確認してから承認してください。`--no-launch` はアプリを開かずにインストールします。[インストール手順](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt)。
+## 完全版と技術的な貢献
 
-アプリには**完全なダウンロードとローカルのループバックサービス**が必要です。HTML 単体で動くブラウザー体験版ではなく、プロジェクトの Pages サイトも稼働中の Nexus AI バージョン 25 アプリではありません。Python は HTML 内では実行されません。独自の **WebGPU と Nexus.cpp エンジンは PyTorch バックエンドを使用しません**。WebGPU には対応ブラウザーが、Nexus.cpp には互換性のあるビルド済み実行ファイルが必要です。Radeon アクセラレーションには対応するコンパイラー・HIP・ドライバー環境も必要です。任意のデスクトップウィンドウには `pywebview>=5,<7` が必要です。
+完全版は、独立したブラウザーエンジンとネイティブエンジンに、モデルの検証、会話状態の制御、確認可能な診断情報を統合します。ネイティブプロトコル 3 は Stop、New Chat、プレフィックスキャッシュ、サンプリング設定を提供します。これらの機能にはネイティブ実行ファイルの再ビルドが必要です。ネイティブのバッチは 1 ステップ 1 トークンで、ネイティブ Flash Attention と低精度 KV キャッシュは未実装です。
 
-### 変更点と制限
+完全版の全ファイルをダウンロードし、番号付きデータファイル、マニフェスト、インストーラー、フォルダー構成を保持してください。Install_Nexus_AI.py には CPython 3.10 以上が必要です。記録済みの Linux 検証では 3.12.14 を使用しました。Nexus AI は PyTorch バックエンドを使用しません。完全版にはローカルサービスが必要です。Nexus.cpp の Radeon アクセラレーションには対応する実行ファイルとコンパイラー、HIP、ドライバー構成が必要です。任意のデスクトップウィンドウは pywebview>=5,<7 を使用します。
 
-ネイティブプロトコル 3 は、セッション単位のプレフィックスキャッシュ、協調的な Stop、New Chat によるリセット、min-p・反復制御を追加します。実際の機能に応じた設定、範囲を限定した診断・メトリクス、ローテーションログ、耐障害性を高めたレジストリ復旧、古いネイティブランタイムの検出も含まれます。新しい会話機能を使うには、**既存のネイティブ実行ファイルを再ビルド**してください。ネイティブ処理は引き続き 1 ステップ 1 トークンです。ネイティブの Flash Attention と低精度 KV は未実装です。ブラウザーとネイティブでは利用できる機能が異なります。
+## 検証と利用条件
 
-### 互換性のあるモデルを選ぶ
+ブラウザー版はネットワーク通信なしの起動スクリプト検証を通過しています。これはモデル全体の GPU 品質・性能の認定ではありません。有限かつ一定でないロジットの確認は、基本的な準備状態の検査にすぎません。Windows/Radeon の性能や全モデルへの対応は保証していません。ブラウザー改訂番号は v25-browser-r1 です。ネイティブ版 25 のパッケージ、Candidate25 のパスとハッシュは変更せず、Candidate24 もロールバック用に残します。
 
-[Mistral 7B Instruct v0.3](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3) は最初に検討するモデルとして有用ですが、選択したエンジンがその正確なアーキテクチャー、トークナイザー、量子化方式をサポートする場合に限ります。公式配布は **Safetensors であり、そのまま読み込める GGUF ではありません**。GGUF ローダーには信頼できる互換 GGUF 変換版を選び、出所とライセンスを確認し、読み込みとチャットの準備完了を検証してください。Safetensors の全シャードをダウンロードしても、GGUF ローダーが受け付ける形式にはなりません。モデルの受け入れ、重みのメモリー常駐、サーバーの正常動作、チャットの準備完了は別々の状態です。ハードウェアプロファイルや GPU 検出だけでは、推論の成功や性能は証明できません。
+新しいブラウザー版を含む Nexus 所有部分は、個人利用および社内の商用テスト・評価に利用できます。配布、改変、本番導入、その他の商用利用には明示的な書面による同意が必要です。第三者のライセンスと既に付与された権利は変更されません。
 
-### 検証とライセンス
-
-限定的な Linux 検証では Python テスト 65 回の実行とブラウザースクリプト 7 本が成功し、パッケージ検証ではペイロード全 408 ファイルのハッシュを確認しました。これは作成者によるより広範な検証ログとは別です。**Windows、HIP、実機の Radeon/WebGPU、およびフルモデルの品質・性能は未認定です。** [現行 README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md) と[検証範囲・未完了項目](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/ENTERPRISE_READINESS.md)を参照してください。
-
-## 利用条件とクレジット
-
-Rich Dunbar / Nexus Emerging Technology. Nexus が権利を持つものについては、個人利用および社内での商用テスト・評価が許可されます。配布、改変、本番環境への導入、その他の商用利用には、明示的な書面による同意が必要です。第三者のライセンスと既に付与された権利は変更されません。 [ライセンス](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [評価用の追加許諾（英語）](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
+Rich Dunbar / Nexus Emerging Technology. [License](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [Evaluation permission (English)](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
 
 ## 歴史資料 · 10月9～10日の元の本文
 
