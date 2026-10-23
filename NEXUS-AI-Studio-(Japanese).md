@@ -1,14 +1,32 @@
-## 現行リリース：Candidate25 · 2026年10月22日
+# Nexus AI
 
-Candidate25 は [releases/Candidate25](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25) に公開されています。公開コミットは [4e4639cf](https://github.com/RDunbar01/Nexus-AI-Studio/commit/4e4639cf4f2ebf00e5198a57f4e2a0682107074f) です。単一ユーザー向けの信頼性強化候補版であり、企業導入が承認された版ではありません。Candidate24 は確認・ロールバック用に変更せず保持されています。
+**Version 25**
 
-言語：[English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
+対応する言語モデルを読み込み、独自の WebGPU または Nexus.cpp 推論エンジンでチャットを行うローカル AI ワークスペースです。
+
+**[完全版アプリをダウンロード](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25)** · [インストールガイド](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
+
+アプリにはローカルサービスと完全なパッケージが必要です。このバージョンには、単独で動くホスト型 HTML 試用版はありません。公開済みのダウンロードとハッシュを維持するため、配布ディレクトリ名には `Candidate25` を残します。製品名は **Nexus AI**、バージョンは **25** です。Candidate24 はロールバック用に保持されています。企業利用や実機ハードウェアの動作認定を示すリリースではありません。
+
+[English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
+
+## 主な機能
+
+- ローカルモデルを読み込み、選択したエンジンのアーキテクチャ、トークナイザー、量子化への対応を確認。
+- 明示的なハードウェアプロファイルと機能に応じた設定でローカルチャットを実行。
+- ネイティブプロトコル 3 の Stop、New Chat、セッション用プレフィックスキャッシュ、min-p、反復制御を使用。
+- 範囲を限定した診断、ローテーションログ、レジストリ復旧の確認。
+- モデルの受け入れ、重みの常駐、サーバーの正常性、チャットの準備完了を個別に追跡。
+
+## 技術的な貢献
+
+Nexus AI は、ブラウザーとネイティブの独自推論経路を一つのローカル環境にまとめます。モデルの適合性確認、制御可能な会話状態、確認しやすい診断情報の統合が技術的な貢献です。
 
 ### ローカルでのインストールと実行
 
 リリース全体をダウンロードし、ディレクトリ構成を維持してください。`Nexus_AI_Data_001.nxd` と `Nexus_AI_Data_002.nxd` はそれぞれ最大 10,000,000 バイトです。両方をマニフェスト、インストーラー、インストール用 GUI、画像素材、依存関係ヘルパーと一緒に保持してください。**CPython 3.10 以降**が必要です。記録された Linux 検証で使用したのは **3.12.14** であり、それ以降の全バージョンを検証したわけではありません。`Install_Nexus_AI.py`、または `python Install_Nexus_AI.py --cli` を実行し、表示された計画を確認してから承認してください。`--no-launch` はアプリを開かずにインストールします。[インストール手順](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt)。
 
-アプリには**完全なダウンロードとローカルのループバックサービス**が必要です。HTML 単体で動くブラウザー体験版ではなく、プロジェクトの Pages サイトも稼働中の Candidate25 アプリではありません。Python は HTML 内では実行されません。独自の **WebGPU と Nexus.cpp エンジンは PyTorch バックエンドを使用しません**。WebGPU には対応ブラウザーが、Nexus.cpp には互換性のあるビルド済み実行ファイルが必要です。Radeon アクセラレーションには対応するコンパイラー・HIP・ドライバー環境も必要です。任意のデスクトップウィンドウには `pywebview>=5,<7` が必要です。
+アプリには**完全なダウンロードとローカルのループバックサービス**が必要です。HTML 単体で動くブラウザー体験版ではなく、プロジェクトの Pages サイトも稼働中の Nexus AI バージョン 25 アプリではありません。Python は HTML 内では実行されません。独自の **WebGPU と Nexus.cpp エンジンは PyTorch バックエンドを使用しません**。WebGPU には対応ブラウザーが、Nexus.cpp には互換性のあるビルド済み実行ファイルが必要です。Radeon アクセラレーションには対応するコンパイラー・HIP・ドライバー環境も必要です。任意のデスクトップウィンドウには `pywebview>=5,<7` が必要です。
 
 ### 変更点と制限
 
@@ -22,11 +40,13 @@ Candidate25 は [releases/Candidate25](https://github.com/RDunbar01/Nexus-AI-Stu
 
 限定的な Linux 検証では Python テスト 65 回の実行とブラウザースクリプト 7 本が成功し、パッケージ検証ではペイロード全 408 ファイルのハッシュを確認しました。これは作成者によるより広範な検証ログとは別です。**Windows、HIP、実機の Radeon/WebGPU、およびフルモデルの品質・性能は未認定です。** [現行 README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md) と[検証範囲・未完了項目](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/ENTERPRISE_READINESS.md)を参照してください。
 
-Nexus が権利を持つソフトウェアは**個人的・非商用の利用のみ**が認められ、Apache-2.0 では提供されません。商用利用、改変、再配布を含むその他の利用には、明示的な書面による同意が必要です。第三者のライセンスと通知、以前に付与された権利、法律上制限できない権利は変更されません。[ライセンスの適用範囲](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/NEXUS_LICENSE_SCOPE.md)。
+## 利用条件とクレジット
+
+Rich Dunbar / Nexus Emerging Technology. Nexus が権利を持つものについては、個人利用および社内での商用テスト・評価が許可されます。配布、改変、本番環境への導入、その他の商用利用には、明示的な書面による同意が必要です。第三者のライセンスと既に付与された権利は変更されません。 [ライセンス](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [評価用の追加許諾（英語）](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
 
 ## 歴史資料 · 10月9～10日の元の本文
 
-以下の元の本文はプロジェクトの履歴として保存したものであり、現在のインストール、実行環境、ライセンスの案内ではありません。Candidate25 については、上の現行版の説明とリンク先のリリース資料を使用してください。
+以下の原文はプロジェクトの履歴であり、現在のインストール、実行環境、ライセンスの案内ではありません。上記のバージョン 25 の説明とリンク先の資料を使用してください。
 
 
 # NEXUS AI Studio
