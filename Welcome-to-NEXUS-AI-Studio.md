@@ -1,32 +1,91 @@
-## Candidate25 · 2026-10-22
+# Nexus AI
 
-[Published package / Paquet publié / 公開パッケージ / 공개 패키지](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25) · [4e4639cf](https://github.com/RDunbar01/Nexus-AI-Studio/commit/4e4639cf4f2ebf00e5198a57f4e2a0682107074f)
+**Version 25**
 
-### English
+[English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
 
-Candidate25 is published as a single-user hardening candidate, not an enterprise-approved release. Download the complete package, including both matching `.nxd` parts, and use CPython 3.10+ with the local loopback service. The HTML/Pages site is not a standalone Candidate25 browser trial. Nexus uses independent WebGPU/Nexus.cpp engines, not PyTorch; existing native executables need rebuilding for protocol 3 conversation features. Windows, HIP, physical GPU and full-model qualification remain outstanding. Nexus-owned software is for personal, non-commercial use only; other use, modification or redistribution requires express written consent. Third-party licenses and previously granted or legally protected rights remain unchanged. [Current English installation, model, validation and license guidance](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)).
+## English
 
-### Français
+A local AI workspace for importing supported language models and running chat through the custom WebGPU or Nexus.cpp inference engine.
 
-Candidate25 est publiée comme version candidate renforçant la fiabilité en usage individuel, sans approbation pour l'entreprise. Téléchargez le paquet complet, avec les deux parties `.nxd` correspondantes, et utilisez CPython 3.10+ avec le service local sur l'interface de bouclage. Le HTML/site Pages n'est pas une démonstration Candidate25 autonome dans le navigateur. Nexus utilise ses moteurs indépendants WebGPU/Nexus.cpp, sans PyTorch ; recompilez les exécutables natifs existants pour les fonctions de conversation du protocole 3. La qualification Windows, HIP, GPU physiques et modèles complets reste à réaliser. Le logiciel appartenant à Nexus est réservé à l'usage personnel non commercial ; tout autre usage, modification ou redistribution exige un consentement écrit exprès. Les licences des tiers et les droits déjà accordés ou protégés par la loi restent inchangés. [Guide actuel en français : installation, modèles, validation et licence](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)).
+**[Download the full application](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25)** · [Installation guide](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
 
-### 日本語
+The application needs its local service and complete package. This version has no standalone hosted HTML trial. The existing release directory retains the `Candidate25` identifier to keep published downloads and hashes valid; the product name is **Nexus AI**, **Version 25**. Candidate24 remains available for rollback. These releases are not enterprise or hardware certifications.
 
-Candidate25 は単一ユーザー向けの信頼性強化候補版として公開されており、企業導入が承認された版ではありません。対応する両方の `.nxd` パーツを含む完全なパッケージをダウンロードし、CPython 3.10 以降とローカルのループバックサービスを使用してください。HTML/Pages サイトは単独で動く Candidate25 のブラウザー体験版ではありません。Nexus は PyTorch ではなく独自の WebGPU/Nexus.cpp エンジンを使用します。プロトコル 3 の会話機能には既存のネイティブ実行ファイルの再ビルドが必要です。Windows、HIP、実機 GPU、フルモデルの検証は未完了です。Nexus が権利を持つソフトウェアは個人的・非商用の利用のみが認められ、その他の利用・改変・再配布には明示的な書面による同意が必要です。第三者のライセンス、以前に付与された権利、法律で保護された権利は変更されません。[現在の日本語ガイド：インストール・モデル・検証・ライセンス](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese))。
+## Engineering contribution
 
-### 한국어
+Nexus AI brings custom browser and native inference paths into one local workspace. Its engineering contribution is the integration of model checks, controllable conversation state and inspectable diagnostics.
 
-Candidate25는 단일 사용자 환경의 안정성을 강화한 후보 버전으로 공개되었으며, 기업 배포 승인을 받은 릴리스가 아닙니다. 해당 릴리스의 `.nxd` 파트 두 개를 포함한 전체 패키지를 다운로드하고 CPython 3.10 이상과 로컬 루프백 서비스를 사용하세요. HTML/Pages 사이트는 독립형 Candidate25 브라우저 체험판이 아닙니다. Nexus는 PyTorch가 아닌 독립 WebGPU/Nexus.cpp 엔진을 사용하며, 프로토콜 3 대화 기능에는 기존 네이티브 실행 파일의 재빌드가 필요합니다. Windows, HIP, 실제 GPU 및 전체 모델 검증은 아직 완료되지 않았습니다. Nexus가 권리를 보유한 소프트웨어는 개인적·비상업적 용도로만 사용할 수 있으며, 다른 이용·수정·재배포에는 명시적인 서면 동의가 필요합니다. 제3자 라이선스와 이전에 부여되었거나 법적으로 보호되는 권리는 변경되지 않습니다. [현재 한국어 안내: 설치, 모델, 검증 및 라이선스](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean)).
+## Use and attribution
 
-## Historical welcome / Accueil historique / 過去の案内 / 과거 환영 안내
+Rich Dunbar / Nexus Emerging Technology. Personal use and internal commercial testing and evaluation are permitted for Nexus-owned material. Distribution, modification, production deployment and other commercial use require express written consent. Third-party licenses and previously granted rights remain unchanged. [license](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [evaluation permission (English)](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
 
-The original 9–10 October text below is preserved as history, not current installation, runtime or licensing guidance. Use the current language pages above for Candidate25.
+## Français
 
-Le texte original des 9–10 octobre ci-dessous est conservé comme historique, et non comme instructions actuelles d'installation, d'exécution ou de licence. Pour Candidate25, utilisez les pages linguistiques actuelles ci-dessus.
+Un espace de travail IA local pour importer les modèles de langage pris en charge et dialoguer avec le moteur d’inférence WebGPU personnalisé ou Nexus.cpp.
 
-以下の10月9～10日の元の本文は歴史資料であり、現在のインストール・実行環境・ライセンスの案内ではありません。Candidate25 については、上記の各言語の現行ページを参照してください。
+**[Télécharger l’application complète](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25)** · [Guide d’installation](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
 
-아래의 10월 9~10일 원문은 역사적 기록이며, 현재 설치·실행 환경·라이선스 안내가 아닙니다. Candidate25에는 위의 각 언어별 현재 페이지를 사용하세요.
+L’application exige son service local et le paquet complet. Cette version ne propose pas de démonstration HTML autonome hébergée. Le répertoire conserve l’identifiant `Candidate25` pour préserver les téléchargements et empreintes publiés ; le produit s’appelle **Nexus AI**, **version 25**. Candidate24 reste disponible pour un retour arrière. Ces versions ne constituent pas une certification d’entreprise ou matérielle.
+
+## Contribution technique
+
+Nexus AI réunit les voies d’inférence navigateur et native dans un même espace local. Sa contribution technique associe vérification des modèles, maîtrise de l’état de conversation et diagnostics consultables.
+
+## Utilisation et attribution
+
+Rich Dunbar / Nexus Emerging Technology. L’usage personnel ainsi que les tests et évaluations commerciaux internes sont autorisés pour les éléments appartenant à Nexus. La distribution, la modification, le déploiement en production et les autres usages commerciaux nécessitent un consentement écrit exprès. Les licences tierces et les droits déjà accordés restent inchangés. [licence](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [autorisation d’évaluation (en anglais)](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
+
+## 日本語
+
+対応する言語モデルを読み込み、独自の WebGPU または Nexus.cpp 推論エンジンでチャットを行うローカル AI ワークスペースです。
+
+**[完全版アプリをダウンロード](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25)** · [インストールガイド](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
+
+アプリにはローカルサービスと完全なパッケージが必要です。このバージョンには、単独で動くホスト型 HTML 試用版はありません。公開済みのダウンロードとハッシュを維持するため、配布ディレクトリ名には `Candidate25` を残します。製品名は **Nexus AI**、バージョンは **25** です。Candidate24 はロールバック用に保持されています。企業利用や実機ハードウェアの動作認定を示すリリースではありません。
+
+## 技術的な貢献
+
+Nexus AI は、ブラウザーとネイティブの独自推論経路を一つのローカル環境にまとめます。モデルの適合性確認、制御可能な会話状態、確認しやすい診断情報の統合が技術的な貢献です。
+
+## 利用条件とクレジット
+
+Rich Dunbar / Nexus Emerging Technology. Nexus が権利を持つものについては、個人利用および社内での商用テスト・評価が許可されます。配布、改変、本番環境への導入、その他の商用利用には、明示的な書面による同意が必要です。第三者のライセンスと既に付与された権利は変更されません。 [ライセンス](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [評価用の追加許諾（英語）](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
+
+## 한국어
+
+지원되는 언어 모델을 가져오고 맞춤형 WebGPU 또는 Nexus.cpp 추론 엔진으로 채팅하는 로컬 AI 작업 공간입니다.
+
+**[전체 애플리케이션 다운로드](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25)** · [설치 안내](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
+
+앱에는 로컬 서비스와 전체 패키지가 필요합니다. 이 버전은 독립 실행형 호스팅 HTML 체험판을 제공하지 않습니다. 공개된 다운로드와 해시를 유지하기 위해 배포 디렉터리에는 `Candidate25` 식별자를 남깁니다. 제품명은 **Nexus AI**, 버전은 **25**입니다. Candidate24는 롤백용으로 유지됩니다. 이 릴리스는 기업 또는 실제 하드웨어 인증을 의미하지 않습니다.
+
+## 기술적 기여
+
+Nexus AI는 맞춤형 브라우저 및 네이티브 추론 경로를 하나의 로컬 환경으로 통합합니다. 모델 검사, 제어 가능한 대화 상태, 확인 가능한 진단 정보를 결합한 것이 기술적 기여입니다.
+
+## 이용 조건 및 제작
+
+Rich Dunbar / Nexus Emerging Technology. Nexus가 권리를 보유한 자료는 개인적 이용과 내부 상업적 테스트 및 평가에 사용할 수 있습니다. 배포, 수정, 운영 환경 배포 및 그 밖의 상업적 이용에는 명시적인 서면 동의가 필요합니다. 제3자 라이선스와 이미 부여된 권리는 변경되지 않습니다. [라이선스](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [평가 추가 허가(영문)](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
+
+## Historical documentation · original 9–10 October text
+
+The original text below is project history, not current installation, runtime or licensing guidance. Use the current Version 25 section above and its linked documentation.
+
+
+## Documentation historique · texte original des 9–10 octobre
+
+Le texte original ci-dessous est l’historique du projet, pas un guide actuel d’installation, d’exécution ou de licence. Utilisez la section actuelle de la version 25 ci-dessus et sa documentation liée.
+
+
+## 歴史資料 · 10月9～10日の元の本文
+
+以下の原文はプロジェクトの履歴であり、現在のインストール、実行環境、ライセンスの案内ではありません。上記のバージョン 25 の説明とリンク先の資料を使用してください。
+
+
+## 과거 문서 · 10월 9~10일 원문
+
+아래 원문은 프로젝트 이력이며 현재 설치, 실행 환경 또는 라이선스 안내가 아닙니다. 위의 버전 25 설명과 연결된 문서를 사용하세요.
 
 
 # Welcome to NEXUS AI Studio
