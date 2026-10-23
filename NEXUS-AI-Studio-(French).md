@@ -1,14 +1,32 @@
-## Version actuelle : Candidate25 · 22 octobre 2026
+# Nexus AI
 
-Candidate25 est publiée dans [releases/Candidate25](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25), au commit [4e4639cf](https://github.com/RDunbar01/Nexus-AI-Studio/commit/4e4639cf4f2ebf00e5198a57f4e2a0682107074f). Cette version candidate renforce la fiabilité en usage individuel ; elle n'est pas approuvée pour un déploiement en entreprise. Candidate24 reste inchangée pour examen et retour arrière.
+**Version 25**
 
-Langues : [English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
+Un espace de travail IA local pour importer les modèles de langage pris en charge et dialoguer avec le moteur d’inférence WebGPU personnalisé ou Nexus.cpp.
+
+**[Télécharger l’application complète](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25)** · [Guide d’installation](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
+
+L’application exige son service local et le paquet complet. Cette version ne propose pas de démonstration HTML autonome hébergée. Le répertoire conserve l’identifiant `Candidate25` pour préserver les téléchargements et empreintes publiés ; le produit s’appelle **Nexus AI**, **version 25**. Candidate24 reste disponible pour un retour arrière. Ces versions ne constituent pas une certification d’entreprise ou matérielle.
+
+[English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
+
+## Fonctionnalités
+
+- Importer des modèles locaux et vérifier leur architecture, tokenizer et quantification pour le moteur choisi.
+- Dialoguer localement avec des profils matériels explicites et des commandes adaptées aux capacités.
+- Utiliser le protocole natif 3 : Stop, New Chat, cache de préfixes de session, min-p et réglages de répétition.
+- Consulter les diagnostics bornés, les journaux rotatifs et la récupération du registre.
+- Distinguer l’admission du modèle, les poids en mémoire, l’état du serveur et l’aptitude au dialogue.
+
+## Contribution technique
+
+Nexus AI réunit les voies d’inférence navigateur et native dans un même espace local. Sa contribution technique associe vérification des modèles, maîtrise de l’état de conversation et diagnostics consultables.
 
 ### Installer et exécuter localement
 
 Téléchargez la version complète en conservant l'arborescence. Gardez `Nexus_AI_Data_001.nxd` et `Nexus_AI_Data_002.nxd`, chacune de 10 000 000 octets au maximum, avec le manifeste, l'installateur, l'interface d'installation, les éléments graphiques et l'assistant de dépendances. Utilisez **CPython 3.10+** ; les contrôles Linux consignés ont utilisé **3.12.14**, pas toutes les versions ultérieures. Lancez `Install_Nexus_AI.py` ou `python Install_Nexus_AI.py --cli`, puis examinez le plan affiché avant confirmation. `--no-launch` installe sans ouvrir l'application. [Instructions d'installation](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt).
 
-L'application nécessite le **téléchargement complet et un service local sur l'interface de bouclage**. Son HTML n'est pas une démonstration autonome dans le navigateur ; le site Pages du projet n'est pas une application Candidate25 en ligne. Python ne s'exécute pas dans le HTML. Les moteurs indépendants **WebGPU et Nexus.cpp n'utilisent pas de backend PyTorch**. WebGPU nécessite un navigateur compatible ; Nexus.cpp, un exécutable compilé compatible et, pour l'accélération Radeon, une chaîne compilateur/HIP/pilote prise en charge. La fenêtre de bureau facultative nécessite `pywebview>=5,<7`.
+L'application nécessite le **téléchargement complet et un service local sur l'interface de bouclage**. Son HTML n'est pas une démonstration autonome dans le navigateur ; le site Pages du projet n'est pas une application Nexus AI version 25 en ligne. Python ne s'exécute pas dans le HTML. Les moteurs indépendants **WebGPU et Nexus.cpp n'utilisent pas de backend PyTorch**. WebGPU nécessite un navigateur compatible ; Nexus.cpp, un exécutable compilé compatible et, pour l'accélération Radeon, une chaîne compilateur/HIP/pilote prise en charge. La fenêtre de bureau facultative nécessite `pywebview>=5,<7`.
 
 ### Nouveautés et limites
 
@@ -22,11 +40,13 @@ Le protocole natif 3 ajoute un cache de préfixes limité à la session, un arr�
 
 Les contrôles Linux ciblés ont réussi 65 exécutions de tests Python et sept scripts navigateur ; les contrôles du paquet ont vérifié les empreintes des 408 fichiers de charge utile. Ils sont distincts des journaux de validation plus larges du producteur. **Windows, HIP, les Radeon/WebGPU physiques ainsi que la qualité et les performances des modèles complets restent non qualifiés.** Consultez le [README actuel](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md) et les [limites de validation](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/ENTERPRISE_READINESS.md).
 
-Le logiciel appartenant à Nexus est réservé à un **usage personnel et non commercial**, et n'est pas proposé sous Apache-2.0. Tout autre usage, notamment commercial, toute modification ou redistribution exige un consentement écrit exprès. Les licences et mentions des tiers, les droits déjà accordés et les droits ne pouvant légalement être restreints restent inchangés. [Portée de la licence](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/NEXUS_LICENSE_SCOPE.md).
+## Utilisation et attribution
+
+Rich Dunbar / Nexus Emerging Technology. L’usage personnel ainsi que les tests et évaluations commerciaux internes sont autorisés pour les éléments appartenant à Nexus. La distribution, la modification, le déploiement en production et les autres usages commerciaux nécessitent un consentement écrit exprès. Les licences tierces et les droits déjà accordés restent inchangés. [licence](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [autorisation d’évaluation (en anglais)](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
 
 ## Documentation historique · texte original des 9–10 octobre
 
-Le texte original ci-dessous est conservé comme historique du projet, et non comme instructions actuelles d'installation, d'exécution ou de licence. Pour Candidate25, utilisez la section actuelle ci-dessus et la documentation de version liée.
+Le texte original ci-dessous est l’historique du projet, pas un guide actuel d’installation, d’exécution ou de licence. Utilisez la section actuelle de la version 25 ci-dessus et sa documentation liée.
 
 
 # NEXUS AI Studio
