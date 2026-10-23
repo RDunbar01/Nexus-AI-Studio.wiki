@@ -1,14 +1,32 @@
-## 현재 릴리스: Candidate25 · 2026년 10월 22일
+# Nexus AI
 
-Candidate25는 [releases/Candidate25](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25)에 공개되어 있습니다. 공개 커밋은 [4e4639cf](https://github.com/RDunbar01/Nexus-AI-Studio/commit/4e4639cf4f2ebf00e5198a57f4e2a0682107074f)입니다. 단일 사용자 환경의 안정성을 강화한 후보 버전이며, 기업 배포 승인을 받은 릴리스가 아닙니다. Candidate24는 검토와 롤백을 위해 변경 없이 유지됩니다.
+**Version 25**
 
-언어: [English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
+지원되는 언어 모델을 가져오고 맞춤형 WebGPU 또는 Nexus.cpp 추론 엔진으로 채팅하는 로컬 AI 작업 공간입니다.
+
+**[전체 애플리케이션 다운로드](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25)** · [설치 안내](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
+
+앱에는 로컬 서비스와 전체 패키지가 필요합니다. 이 버전은 독립 실행형 호스팅 HTML 체험판을 제공하지 않습니다. 공개된 다운로드와 해시를 유지하기 위해 배포 디렉터리에는 `Candidate25` 식별자를 남깁니다. 제품명은 **Nexus AI**, 버전은 **25**입니다. Candidate24는 롤백용으로 유지됩니다. 이 릴리스는 기업 또는 실제 하드웨어 인증을 의미하지 않습니다.
+
+[English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
+
+## 주요 기능
+
+- 로컬 모델을 가져오고 선택한 엔진의 아키텍처, 토크나이저 및 양자화 지원 여부 확인.
+- 명시적인 하드웨어 프로필과 지원 기능에 맞춘 제어로 로컬 채팅 실행.
+- 네이티브 프로토콜 3의 Stop, New Chat, 세션 프리픽스 캐시, min-p 및 반복 제어 사용.
+- 범위가 제한된 진단, 순환 로그 및 레지스트리 복구 확인.
+- 모델 허용, 가중치 상주, 서버 정상 상태 및 채팅 준비 상태를 별도로 추적.
+
+## 기술적 기여
+
+Nexus AI는 맞춤형 브라우저 및 네이티브 추론 경로를 하나의 로컬 환경으로 통합합니다. 모델 검사, 제어 가능한 대화 상태, 확인 가능한 진단 정보를 결합한 것이 기술적 기여입니다.
 
 ### 로컬 설치와 실행
 
 전체 릴리스를 다운로드하고 디렉터리 구조를 유지하세요. `Nexus_AI_Data_001.nxd`와 `Nexus_AI_Data_002.nxd`는 각각 최대 10,000,000바이트입니다. 두 파일을 매니페스트, 설치 프로그램, 설치 GUI, 이미지 자료, 종속성 도우미와 함께 보관하세요. **CPython 3.10 이상**이 필요합니다. 기록된 Linux 검사에서는 **3.12.14**를 사용했으며, 이후의 모든 버전을 검사한 것은 아닙니다. `Install_Nexus_AI.py` 또는 `python Install_Nexus_AI.py --cli`를 실행한 뒤 표시된 설치 계획을 검토하고 승인하세요. `--no-launch`는 앱을 열지 않고 설치합니다. [설치 안내](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt).
 
-앱에는 **전체 다운로드와 로컬 루프백 서비스**가 필요합니다. HTML만으로 실행하는 독립형 브라우저 체험판이 아니며, 프로젝트 Pages 사이트도 실행 중인 Candidate25 앱이 아닙니다. Python은 HTML 내부에서 실행되지 않습니다. 독립적인 **WebGPU 및 Nexus.cpp 엔진은 PyTorch 백엔드를 사용하지 않습니다**. WebGPU에는 호환 브라우저가 필요합니다. Nexus.cpp에는 호환되는 빌드된 실행 파일이 필요하며, Radeon 가속에는 지원되는 컴파일러/HIP/드라이버 환경도 필요합니다. 선택 사항인 데스크톱 창에는 `pywebview>=5,<7`이 필요합니다.
+앱에는 **전체 다운로드와 로컬 루프백 서비스**가 필요합니다. HTML만으로 실행하는 독립형 브라우저 체험판이 아니며, 프로젝트 Pages 사이트도 실행 중인 Nexus AI 버전 25 앱이 아닙니다. Python은 HTML 내부에서 실행되지 않습니다. 독립적인 **WebGPU 및 Nexus.cpp 엔진은 PyTorch 백엔드를 사용하지 않습니다**. WebGPU에는 호환 브라우저가 필요합니다. Nexus.cpp에는 호환되는 빌드된 실행 파일이 필요하며, Radeon 가속에는 지원되는 컴파일러/HIP/드라이버 환경도 필요합니다. 선택 사항인 데스크톱 창에는 `pywebview>=5,<7`이 필요합니다.
 
 ### 변경 사항과 제한
 
@@ -22,11 +40,13 @@ Candidate25는 [releases/Candidate25](https://github.com/RDunbar01/Nexus-AI-Stud
 
 집중 Linux 검사에서는 Python 테스트 실행 65회와 브라우저 스크립트 7개가 통과했으며, 패키지 검사에서는 페이로드 파일 408개 전체의 해시를 확인했습니다. 이는 제작자의 더 광범위한 검증 로그와 별개입니다. **Windows, HIP, 실제 Radeon/WebGPU 하드웨어 및 전체 모델의 품질/성능은 아직 검증이 완료되지 않았습니다.** [현재 README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)와 [검증 범위 및 미완료 항목](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/ENTERPRISE_READINESS.md)을 참고하세요.
 
-Nexus가 권리를 보유한 소프트웨어는 **개인적·비상업적 용도로만 사용**할 수 있으며 Apache-2.0으로 제공되지 않습니다. 상업적 이용, 수정, 재배포를 포함한 다른 모든 이용에는 명시적인 서면 동의가 필요합니다. 제3자 라이선스와 고지, 이전에 부여된 권리, 법적으로 제한할 수 없는 권리는 변경되지 않습니다. [라이선스 적용 범위](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/NEXUS_LICENSE_SCOPE.md).
+## 이용 조건 및 제작
+
+Rich Dunbar / Nexus Emerging Technology. Nexus가 권리를 보유한 자료는 개인적 이용과 내부 상업적 테스트 및 평가에 사용할 수 있습니다. 배포, 수정, 운영 환경 배포 및 그 밖의 상업적 이용에는 명시적인 서면 동의가 필요합니다. 제3자 라이선스와 이미 부여된 권리는 변경되지 않습니다. [라이선스](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [평가 추가 허가(영문)](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
 
 ## 과거 문서 · 10월 9~10일 원문
 
-아래 원문은 프로젝트의 역사적 기록으로 보존되며, 현재 설치·실행 환경·라이선스에 대한 안내가 아닙니다. Candidate25에는 위의 현재 버전 설명과 링크된 릴리스 문서를 사용하세요.
+아래 원문은 프로젝트 이력이며 현재 설치, 실행 환경 또는 라이선스 안내가 아닙니다. 위의 버전 25 설명과 연결된 문서를 사용하세요.
 
 
 # NEXUS AI Studio
