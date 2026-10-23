@@ -2,47 +2,31 @@
 
 **Version 25**
 
-Un espace de travail IA local pour importer les modèles de langage pris en charge et dialoguer avec le moteur d’inférence WebGPU personnalisé ou Nexus.cpp.
-
-**[Télécharger l’application complète](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25)** · [Guide d’installation](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
-
-L’application exige son service local et le paquet complet. Cette version ne propose pas de démonstration HTML autonome hébergée. Le répertoire conserve l’identifiant `Candidate25` pour préserver les téléchargements et empreintes publiés ; le produit s’appelle **Nexus AI**, **version 25**. Candidate24 reste disponible pour un retour arrière. Ces versions ne constituent pas une certification d’entreprise ou matérielle.
-
 [English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
 
-## Fonctionnalités
+**[Ouvrir la version navigateur](https://rdunbar01.github.io/Nexus-AI-Studio/Nexus_AI_Browser.html)** · [Télécharger l’application complète](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
 
-- Importer des modèles locaux et vérifier leur architecture, tokenizer et quantification pour le moteur choisi.
-- Dialoguer localement avec des profils matériels explicites et des commandes adaptées aux capacités.
-- Utiliser le protocole natif 3 : Stop, New Chat, cache de préfixes de session, min-p et réglages de répétition.
-- Consulter les diagnostics bornés, les journaux rotatifs et la récupération du registre.
-- Distinguer l’admission du modèle, les poids en mémoire, l’état du serveur et l’aptitude au dialogue.
+Un espace IA local pour dialoguer avec les modèles pris en charge via le moteur personnalisé WebGPU ou Nexus.cpp.
 
-## Contribution technique
+## Version navigateur
 
-Nexus AI réunit les voies d’inférence navigateur et native dans un même espace local. Sa contribution technique associe vérification des modèles, maîtrise de l’état de conversation et diagnostics consultables.
+Ouvrez l’application, choisissez le profil GPU et la capacité mémoire dans Models & settings, puis sélectionnez un modèle GGUF local et chargez-le pour dialoguer. Aucun modèle n’est inclus. Le moteur WebGPU vérifie l’architecture, le graphe des tenseurs, la quantification et le tokenizer. Un adaptateur WebGPU fonctionnel et une mémoire suffisante sont nécessaires. Un profil GPU ne prouve pas la compatibilité et ne mesure pas la VRAM libre. Les profils RX 7900 XT et XTX indiquent des capacités nominales de 20 Go et 24 Go.
 
-### Installer et exécuter localement
+Le fichier HTML unique intègre l’interface, le code d’inférence et la bibliothèque de tokenisation et de modèles de conversation pour permettre une évaluation en ligne sans Python, installation ni compilation. L’importation et le chargement du modèle prennent du temps supplémentaire. La version navigateur ne téléverse pas les données du modèle, n’utilise pas de serveur local et ne propose aucun repli vers le CPU. Nexus.cpp natif, services en ligne, voix, caméra et fonctions d’enseignant ne sont pas inclus.
 
-Téléchargez la version complète en conservant l'arborescence. Gardez `Nexus_AI_Data_001.nxd` et `Nexus_AI_Data_002.nxd`, chacune de 10 000 000 octets au maximum, avec le manifeste, l'installateur, l'interface d'installation, les éléments graphiques et l'assistant de dépendances. Utilisez **CPython 3.10+** ; les contrôles Linux consignés ont utilisé **3.12.14**, pas toutes les versions ultérieures. Lancez `Install_Nexus_AI.py` ou `python Install_Nexus_AI.py --cli`, puis examinez le plan affiché avant confirmation. `--no-launch` installe sans ouvrir l'application. [Instructions d'installation](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt).
+## Application complète et contribution technique
 
-L'application nécessite le **téléchargement complet et un service local sur l'interface de bouclage**. Son HTML n'est pas une démonstration autonome dans le navigateur ; le site Pages du projet n'est pas une application Nexus AI version 25 en ligne. Python ne s'exécute pas dans le HTML. Les moteurs indépendants **WebGPU et Nexus.cpp n'utilisent pas de backend PyTorch**. WebGPU nécessite un navigateur compatible ; Nexus.cpp, un exécutable compilé compatible et, pour l'accélération Radeon, une chaîne compilateur/HIP/pilote prise en charge. La fenêtre de bureau facultative nécessite `pywebview>=5,<7`.
+L’application complète associe vérification des modèles, contrôle de la conversation et diagnostics consultables dans ses moteurs navigateur et natif distincts. Le protocole natif 3 propose Stop, New Chat, cache de préfixe et réglages d’échantillonnage ; les exécutables natifs doivent être recompilés pour ces fonctions. Le lot natif reste limité à un token par étape ; Flash Attention natif et cache KV à précision réduite ne sont pas implémentés.
 
-### Nouveautés et limites
+Téléchargez le paquet complet en conservant les fichiers de données numérotés, le manifeste, l’installateur et l’arborescence fournie. Exécutez Install_Nexus_AI.py avec CPython 3.10+ ; les contrôles Linux enregistrés utilisent 3.12.14. Nexus AI n’utilise pas de backend PyTorch. L’application complète exige son service local ; Nexus.cpp exige un exécutable compatible et une configuration compilateur/HIP/pilote adaptée à l’accélération Radeon. La fenêtre de bureau facultative utilise pywebview>=5,<7.
 
-Le protocole natif 3 ajoute un cache de préfixes limité à la session, un arrêt coopératif, la réinitialisation « New Chat » et des réglages min-p/répétition. Il inclut des réglages adaptés aux capacités réelles, des diagnostics/métriques bornés, des journaux rotatifs, une récupération durable du registre et la détection d'un moteur natif obsolète. **Recompilez les exécutables natifs existants** pour bénéficier des nouvelles fonctions de conversation. Le traitement natif reste à un jeton par étape ; Flash Attention et le cache KV à précision réduite ne sont pas implémentés dans le moteur natif. Les capacités du navigateur et du moteur natif diffèrent.
+## Validation et utilisation
 
-### Choisir un modèle compatible
+La version navigateur a passé des contrôles scriptés de démarrage sans réseau. Ils ne qualifient pas la qualité ni les performances GPU d’un modèle complet. Un contrôle de logits finis et non constants n’est qu’un test élémentaire de disponibilité. Aucune performance Windows/Radeon ni compatibilité universelle n’est revendiquée. Révision navigateur : v25-browser-r1. Le paquet natif version 25, les chemins Candidate25 et les empreintes restent inchangés ; Candidate24 reste disponible pour revenir en arrière.
 
-[Mistral 7B Instruct v0.3](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3) constitue un premier modèle à envisager uniquement si le moteur choisi prend en charge son architecture, son tokenizer et sa quantification exacts. Le téléchargement officiel est au format **Safetensors, pas GGUF prêt à charger**. Pour le chargeur GGUF, choisissez une conversion GGUF compatible et fiable, vérifiez sa provenance et sa licence, puis validez le chargement et l'aptitude au dialogue. Télécharger tous les fragments Safetensors ne les rend pas compatibles avec le chargeur GGUF. Admission du modèle, poids en mémoire, bon fonctionnement du serveur et aptitude au dialogue sont des états distincts ; ni un profil matériel ni la détection du GPU ne prouvent l'inférence ou les performances.
+L’usage personnel et les tests et évaluations commerciaux internes sont autorisés pour les éléments appartenant à Nexus, y compris cette version navigateur. La distribution, la modification, le déploiement en production et les autres usages commerciaux nécessitent un consentement écrit exprès. Les licences tierces et les droits déjà accordés restent inchangés.
 
-### Validation et licence
-
-Les contrôles Linux ciblés ont réussi 65 exécutions de tests Python et sept scripts navigateur ; les contrôles du paquet ont vérifié les empreintes des 408 fichiers de charge utile. Ils sont distincts des journaux de validation plus larges du producteur. **Windows, HIP, les Radeon/WebGPU physiques ainsi que la qualité et les performances des modèles complets restent non qualifiés.** Consultez le [README actuel](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md) et les [limites de validation](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/ENTERPRISE_READINESS.md).
-
-## Utilisation et attribution
-
-Rich Dunbar / Nexus Emerging Technology. L’usage personnel ainsi que les tests et évaluations commerciaux internes sont autorisés pour les éléments appartenant à Nexus. La distribution, la modification, le déploiement en production et les autres usages commerciaux nécessitent un consentement écrit exprès. Les licences tierces et les droits déjà accordés restent inchangés. [licence](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [autorisation d’évaluation (en anglais)](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
+Rich Dunbar / Nexus Emerging Technology. [License](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [Evaluation permission (English)](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
 
 ## Documentation historique · texte original des 9–10 octobre
 
