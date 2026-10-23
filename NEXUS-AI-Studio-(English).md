@@ -1,14 +1,32 @@
-## Current release: Candidate25 · 22 October 2026
+# Nexus AI
 
-Candidate25 is published in [releases/Candidate25](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25), at commit [4e4639cf](https://github.com/RDunbar01/Nexus-AI-Studio/commit/4e4639cf4f2ebf00e5198a57f4e2a0682107074f). It is a single-user hardening candidate, not enterprise-approved. Candidate24 remains unchanged for review and rollback.
+**Version 25**
 
-Languages: [English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
+A local AI workspace for importing supported language models and running chat through the custom WebGPU or Nexus.cpp inference engine.
+
+**[Download the full application](https://github.com/RDunbar01/Nexus-AI-Studio/tree/main/releases/Candidate25)** · [Installation guide](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt) · [README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md)
+
+The application needs its local service and complete package. This version has no standalone hosted HTML trial. The existing release directory retains the `Candidate25` identifier to keep published downloads and hashes valid; the product name is **Nexus AI**, **Version 25**. Candidate24 remains available for rollback. These releases are not enterprise or hardware certifications.
+
+[English](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(English)) · [Français](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(French)) · [日本語](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Japanese)) · [한국어](https://github.com/RDunbar01/Nexus-AI-Studio/wiki/NEXUS-AI-Studio-(Korean))
+
+## What it does
+
+- Import local models and check the selected engine’s architecture, tokenizer and quantization support.
+- Run local chat with explicit hardware profiles and capability-aware controls.
+- Use native protocol 3 features: Stop, New Chat, session prefix caching, min-p and repetition controls.
+- Inspect bounded diagnostics, rotating logs and registry recovery.
+- Track model admission, resident weights, server health and chat readiness as separate states.
+
+## Engineering contribution
+
+Nexus AI brings custom browser and native inference paths into one local workspace. Its engineering contribution is the integration of model checks, controllable conversation state and inspectable diagnostics.
 
 ### Install and run locally
 
 Download the complete release, retaining its directory structure. Keep `Nexus_AI_Data_001.nxd` and `Nexus_AI_Data_002.nxd`, each at most 10,000,000 bytes, with the manifest, installer, GUI, artwork and dependency helper. Use **CPython 3.10+**; recorded Linux checks used **3.12.14**, not every later version. Run `Install_Nexus_AI.py`, or `python Install_Nexus_AI.py --cli`; review the displayed plan before confirming. `--no-launch` installs without opening the app. [Installation instructions](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/README_FIRST.txt).
 
-The app requires the **full download and local loopback service**. Its HTML is not a standalone browser trial; the project Pages site is not a live Candidate25 app. Python does not run inside the HTML. The independent **WebGPU and Nexus.cpp engines do not use a PyTorch backend**. WebGPU needs a compatible browser; Nexus.cpp needs a compatible built executable and, for Radeon acceleration, a supported compiler/HIP/driver setup. The optional desktop window requires `pywebview>=5,<7`.
+The app requires the **full download and local loopback service**. Its HTML is not a standalone browser trial; the project Pages site is not a live Nexus AI Version 25 app. Python does not run inside the HTML. The independent **WebGPU and Nexus.cpp engines do not use a PyTorch backend**. WebGPU needs a compatible browser; Nexus.cpp needs a compatible built executable and, for Radeon acceleration, a supported compiler/HIP/driver setup. The optional desktop window requires `pywebview>=5,<7`.
 
 ### Changes and limits
 
@@ -22,11 +40,13 @@ Native protocol 3 adds session-scoped prefix caching, cooperative Stop, New Chat
 
 Focused Linux checks passed 65 Python test executions and seven browser scripts; package checks verified all 408 payload hashes. These are separate from the producer's broader logs. **Windows, HIP, physical Radeon/WebGPU and full-model quality/performance remain unqualified.** See the [current README](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/README.md) and [readiness boundaries](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/releases/Candidate25/ENTERPRISE_READINESS.md).
 
-Nexus-owned software is **personal, non-commercial use only**, not Apache-2.0. Any other use, including commercial use, modification or redistribution, requires express written consent. Third-party licenses/notices, previously granted rights and rights that cannot lawfully be restricted remain unchanged. [License scope](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/NEXUS_LICENSE_SCOPE.md).
+## Use and attribution
+
+Rich Dunbar / Nexus Emerging Technology. Personal use and internal commercial testing and evaluation are permitted for Nexus-owned material. Distribution, modification, production deployment and other commercial use require express written consent. Third-party licenses and previously granted rights remain unchanged. [license](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/LICENSE) · [evaluation permission (English)](https://github.com/RDunbar01/Nexus-AI-Studio/blob/main/COMMERCIAL_EVALUATION_PERMISSION.md).
 
 ## Historical documentation · original 9–10 October text
 
-The original text below is preserved as project history, not current installation, runtime or licensing guidance. For Candidate25, use the current section above and its linked release documentation.
+The original text below is project history, not current installation, runtime or licensing guidance. Use the current Version 25 section above and its linked documentation.
 
 
 # NEXUS AI Studio
